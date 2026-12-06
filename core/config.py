@@ -25,6 +25,10 @@ DEFAULT_WEBSITES = [
     "live.com",
 ]
 
+FOCUS_MODE_WHITELIST = "whitelist"
+FOCUS_MODE_FULLSCREEN = "online_class_fullscreen"
+FOCUS_MODES = {FOCUS_MODE_WHITELIST, FOCUS_MODE_FULLSCREEN}
+
 
 @dataclass
 class Session:
@@ -46,13 +50,19 @@ class AppConfig:
     whitelist_websites: List[str] = field(default_factory=lambda: DEFAULT_WEBSITES.copy())
     protected_apps: List[str] = field(default_factory=list)
     sessions: List[dict] = field(default_factory=list)
+    focus_mode: str = FOCUS_MODE_WHITELIST
+    fullscreen_player: str = "vlc.exe"
+    fullscreen_title: str = ""
 
     def to_dict(self) -> dict:
         return asdict(self)
 
     @classmethod
     def from_dict(cls, data: dict) -> "AppConfig":
-        return cls(**{k: v for k, v in data.items() if k in cls.__dataclass_fields__})
+        config = cls(**{k: v for k, v in data.items() if k in cls.__dataclass_fields__})
+        if config.focus_mode not in FOCUS_MODES:
+            config.focus_mode = FOCUS_MODE_WHITELIST
+        return config
 
 
 class ConfigManager:
