@@ -13,7 +13,7 @@ if %errorlevel%==0 (
 )
 if errorlevel 1 (
     echo.
-    echo 启动失败。请确认已安装 Python 3.9+ 并执行过：
+    echo 启动失败。请确认已安装 Python 3.11+ 并执行过：
     echo   pip install -r requirements.txt
     echo.
     pause

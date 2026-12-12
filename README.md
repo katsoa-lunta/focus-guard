@@ -41,7 +41,6 @@ focus-guard/
 │   └── static/           # 网页版前端（index.html / style.css / app.js）
 ├── docs/
 │   └── screenshot.png    # 界面预览图
-├── assets/               # 图标等资源（可扩展）
 ├── main.py               # 桌面版入口（CustomTkinter）
 ├── main_web.py           # 网页版入口
 ├── requirements.txt
